@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,70,112}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yuanhongde Wang},
+pdftitle={Quadratic Plucker inequalities for the Wronski map}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\I}{\mathrm i}
+\newcommand{\psd}{\succeq 0}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\T}{\mathsf T}
+\DeclareMathOperator{\Rea}{Re}
+\title{Quadratic Pl\"ucker inequalities for the Wronski map}
+\author{Yuanhongde Wang}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the complex $d$-planes of polynomials of degree less than $m$
+whose Wronskian has only real nonpositive zeros, answering Karp and
+Purbhoo's Problem 5.28. One test uses homogeneous quadratic inequalities
+on pairs of evaluation points. A finite test uses the usual linear sign
+conditions and $d(m-d)$ positive semidefinite matrices of quadratic forms.
+Their diagonal evaluations give strengthened Laguerre inequalities.
+The strengthening can vary among planes with identical Wronskian.
+Its proof splits products of linear factors using the orthogonal projections
+in Karp and Purbhoo's character formula. We also give a Toeplitz minor
+version.
+\end{abstract}
+
+\section{The two-point test}
+A polynomial with all roots in $(-\infty,0]$ grows in modulus when both
+the real part and the distance from the origin increase. In fact,
+write $w\preceq z$ for
+$\Rea w\leq\Rea z$ and $|w|\leq|z|$.
+For every $r\geq0$,
+\begin{equation}\label{eq:one}
+ |z+r|^2\geq |w+r|^2+T,\qquad T=|z|^2-|w|^2\geq0.
+\end{equation}
+Conversely, if a nonzero polynomial $P$ satisfies
+$|P(w)|\leq |P(z)|$ for all $w\preceq z$, it has only such roots.
+Indeed, a root $z$ off the required ray would force every real number in
+the nonempty interval $(-|z|,\min(0,\Rea z))$ to be a root.
+
+For the Wronski map, substituting the linear coefficient formula into this
+observation already gives a quadratic test. One can likewise apply the
+Aissen--Schoenberg--Whitney theorem directly to the coefficients.
+Both substitutions lose the distinction between coordinates indexed by
+partitions of the same size. The motivation in \cite[\S5.6]{KP} is to
+combine Pl\"ucker positivity with higher-degree inequalities. We retain the
+individual coordinates in the gap in~\eqref{eq:one} after multiplication.
+
+\paragraph{Coordinates.}
+Take $1\leq d\leq m$, $D=((m-d)^d)$ and $N=|D|=d(m-d)$.
+For $V\in\Gr(d,m)$ use the basis $1,u,\ldots,u^{m-1}/(m-1)!$
+with the divided powers $u^j/j!$ throughout.
+In a matrix of basis rows let $\Delta_\mu$ denote the minor with
+zero-based column indices $\mu_{d+1-i}+i-1$ for $i=1,\ldots,d$,
+where $\mu\subseteq D$ is padded with zeros. Let $f^{\mu/\lambda}$
+count standard Young tableaux, with $f^\mu=f^{\mu/\varnothing}$
+and $f^{\mu/\mu}=1$. Set $k=|\lambda|$ and
+\begin{equation}\label{eq:q}
+ q_\lambda(w)=\frac{f^\lambda}{k!}
+ \sum_{\lambda\subseteq\mu\subseteq D}
+ \frac{f^{\mu/\lambda}}{(|\mu|-k)!}\Delta_\mu w^{|\mu|-k},
+ \qquad P(w)=q_\varnothing(w).
+\end{equation}
+Thus $P$ represents $\Wr(V)$ by \cite[Prop.~2.7]{KP}.
+All the $q_\lambda$ change by the same nonzero factor under change of
+basis. For $\lambda\subseteq\tau$ put
+\begin{equation}\label{eq:L}
+ L_{\tau\lambda}=\binom{|\tau|}{k}
+ \frac{f^\lambda f^{\tau/\lambda}}{f^\tau},
+ \qquad L_\lambda=L_{D\lambda}.
+\end{equation}
+Set $L_{\tau\lambda}=0$ for $\lambda\not\subseteq\tau$.
+Every $L_\lambda$ is positive and $L_\varnothing=1$.
+
+\begin{thm}\label{th:two}
+All zeros of $\Wr(V)$ are real and nonpositive if and only if for all
+$w\preceq z$,
+\begin{equation}\label{eq:two}
+ \boxed{\displaystyle
+ |P(z)|^2\ \geq\ \sum_{\lambda\subseteq D}
+ \frac{(|z|^2-|w|^2)^{|\lambda|}}{L_\lambda}
+ |q_\lambda(w)|^2.}
+\end{equation}
+These are homogeneous real quadratic inequalities on the real and
+imaginary parts of any Pl\"ucker representative.
+On the Schubert cell $X^\nu$ one may restrict the sum to $\lambda\subseteq\nu$
+and replace $L_\lambda$ by $L_{\nu\lambda}$. Each reciprocal weight in
+either system is sharp with the others fixed.
+\end{thm}
+
+For $w=0$, every $z$ in the closed right half-plane is allowed, and each
+term uses just one squared Pl\"ucker coordinate. The full test also uses
+left half-plane comparisons. The empty term proves sufficiency by the
+interval argument above. We turn to necessity and the constants.
+
+\section{Splitting products by partition}
+The cell $X^\nu$ is specified by the decreasing degrees
+$\nu_i+d-i$ of a degree-adapted basis. By \cite[Prop.~2.5 and
+\S2.2.2]{KP}, $\Delta_\mu=0$ unless $\mu\subseteq\nu$,
+$\Delta_\nu\ne0$ and $n=\deg P=|\nu|$. Normalize
+$\Delta_\nu=n!/f^\nu$ so that $P$ is monic. Suppose
+$P(u)=\prod_{i=1}^n(u+r_i)$ with $r_i\geq0$. For $S\subseteq[n]$ write
+$P_S(u)=\prod_{i\notin S}(u+r_i)$.
+
+\begin{lem}\label{lem:split}
+There are real numbers $a_{\lambda S}\geq0$ supported on
+$|\lambda|=|S|$ and $\lambda\subseteq\nu$, such that
+\begin{align}
+ q_\lambda &=\sum_S a_{\lambda S}P_S,\label{eq:split}\\
+ \sum_{\lambda\subseteq D} a_{\lambda S}&=1, &
+ \sum_S a_{\lambda S}&=L_{\nu\lambda}\leq L_\lambda.
+ \label{eq:stoch}
+\end{align}
+Repeated factors have separate indices.
+\end{lem}
+
+\begin{proof}
+Use the Specht module $M^\nu$ with an invariant Hermitian inner
+product and write $\rho$ for its action. For $|S|=k$,
+\[
+ E_\lambda(S)=\frac{f^\lambda}{k!}
+ \sum_{\sigma\in\mathfrak S_S}\chi^\lambda(\sigma)\rho(\sigma)
+ \qquad (\lambda\vdash k)
+\]
+is the orthogonal projection onto the $\lambda$-isotypic component
+for the subgroup permuting $S$. This is the central idempotent formula
+by character orthogonality, since symmetric group characters are real.
+At fixed $S$ these projections sum to the identity over all partitions of $k$.
+
+We record why their mass is uniform. On any Specht module $M^\tau$
+of $\mathfrak S_b$, the sum of $E_\lambda(S)$ over all $k$-subsets of
+$[b]$ is central. For a fixed $S$, restriction along the symmetric group
+chain gives multiplicity $f^{\tau/\lambda}$ by the branching rule
+\cite[Thm.~2.8.3]{Sagan}, counting the paths that remove one box at a time.
+Consequently the sum acts by the scalar $L_{\tau\lambda}$, by taking
+traces. This also proves the asserted vanishing outside $\tau$.
+To compare $\nu$ with $D$, restrict $M^D$ to the subgroup on $[n]$.
+It contains a copy of $M^\nu$, since $f^{D/\nu}>0$.
+Keeping only the subsets of $[n]$ in the central sum on $M^D$ can only
+decrease its quadratic form. Restricting that form to the copy of
+$M^\nu$ proves $L_{\nu\lambda}\leq L_\lambda$.
+
+By \cite[Thm.~1.3(v)]{KP} there is a common unit eigenvector $v$ in
+$M^\nu$ for the operators $\beta^\mu(0)$ with eigenvalues
+$\Delta_\mu$. The theorem permits coincident parameters.
+By the translation identity \cite[(1.4)]{KP},
+$(f^\lambda/k!)\beta^\lambda(w)$ acts on $v$ by $q_\lambda(w)$.
+Its defining sum \cite[(1.2)]{KP} is precisely
+$\sum_{|S|=k} P_S(w)E_\lambda(S)$. Taking the matrix coefficient on $v$
+gives \eqref{eq:split} with $a_{\lambda S}=\|E_\lambda(S)v\|^2$
+for matched sizes and zero otherwise. The projection sums prove
+\eqref{eq:stoch}. No simultaneous diagonalization of the individual
+projections is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}, continued]
+Multiplying \eqref{eq:one} and expanding by subsets gives
+\[
+ |P(z)|^2\geq\sum_{S\subseteq[n]}T^{|S|}|P_S(w)|^2 .
+\]
+For each $\lambda\subseteq\nu$, weighted Cauchy--Schwarz gives
+$|q_\lambda(w)|^2\le L_{\nu\lambda}\sum_S a_{\lambda S}|P_S(w)|^2$.
+Sum after multiplying by $T^k/L_{\nu\lambda}$, and use
+\eqref{eq:stoch}. This proves both claims of necessity.
+For sharpness use the span of $(u+1)^{\nu_i+d-i}$ on the stated cell,
+taking $\nu=D$ for the global assertion. Its monic Wronskian is
+$(u+1)^n$ by the Vandermonde determinant. Set $w=0$, $z=\I$.
+Every comparison is an equality and $q_\lambda(0)=L_{\nu\lambda}>0$
+on the index set. Increasing any single weight thus fails.
+\end{proof}
+
+\section{A finite system of polynomial inequalities}
+The following construction polarizes the coefficients of
+$|P(x+\I y)|^2$ in powers of $y^2$. Nonnegativity of these coefficients
+for real $x$ is the classical generalized Laguerre test for a real
+polynomial, see e.g.\ \cite{Cardon}. Here we keep two independent
+arguments and subtract a matrix built from translated Pl\"ucker coordinates.
+
+Let $P$ have real coefficients. Write the symmetric polynomial
+$P(u)P(v)=F(u+v,uv)$. Compute the kernels $K_k$ by
+\begin{equation}\label{eq:kernel}
+ \sum_{k=0}^N t^k K_k(x,y)= F(x+y,xy+t).
+\end{equation}
+No roots are needed. For instance, to handle $u^iv^j+u^jv^i$ with $i>j$,
+use $(uv)^j H_{i-j}$, where $H_0=2$, $H_1=u+v$ and
+$H_l=(u+v)H_{l-1}-uvH_{l-2}$. Handle $u^iv^i$ by $(uv)^i$.
+This shows that each kernel coefficient is quadratic in $\Delta$ and
+the degree in each of $x,y$ is at most $N-k$.
+Equivalently, for any factorization over $\C$,
+\begin{equation}\label{eq:prod}
+ F(x+y,xy+t)=c^2\prod_{i=1}^n\big((x+r_i)(y+r_i)+t\big),
+ \qquad P(x)=c\prod_i(x+r_i).
+\end{equation}
+
+Let $\kk_k=([x^i y^j]K_k)_{0\leq i,j\leq N-k}$, and let
+$\bq_\lambda$ be the coefficient column of $q_\lambda$ in ascending
+powers, padded to length $N-k+1$.
+\begin{thm}\label{th:finite}
+The required subset of $\Gr(d,m)$ consists exactly of the points admitting
+a real nonnegative Pl\"ucker representative satisfying
+\begin{equation}\label{eq:psd}
+ B_k:=\kk_k-\sum_{\substack{\lambda\subseteq D\\|\lambda|=k}}
+     \frac{\bq_\lambda\bq_\lambda^\T}{L_\lambda}\ \psd,
+ \qquad 1\leq k\leq N.
+\end{equation}
+One may again use the sharper cell constants as in Theorem~\ref{th:two}.
+\end{thm}
+Here $B_k\psd$ means positive semidefiniteness. These are finite polynomial
+tests. For example, require every nonleading coefficient of
+$\det(sI+B_k)$ to be nonnegative. Because $B_k$ is real symmetric,
+a negative eigenvalue would give a positive zero, and the converse
+follows by multiplication. Thus at most $N(N+1)/2$ scalar inequalities
+of degrees at most $2N$ suffice beyond the linear signs.
+
+For arbitrary complex lifts require
+$\overline{\Delta_\mu}\Delta_\lambda\in\R_{\ge0}$ for all pairs
+(use two weak inequalities for each imaginary part).
+Taking any nonzero coordinate as reference shows that this is equivalent
+to $\Delta=c\delta$ for a real nonnegative $\delta$ and $c\ne0$.
+Test $B_k(\Rea\Delta)+B_k(\operatorname{Im}\Delta)$, which by quadratic
+homogeneity equals $|c|^2B_k(\delta)$. This version uses only weak
+polynomial inequalities, with no choice of chart.
+
+\begin{proof}
+For necessity normalize $P$ to be monic. The signs follow by setting $w=0$
+in Lemma~\ref{lem:split} and using \eqref{eq:q}. Let $p_S$ be the
+coefficient column of $P_S$ for $|S|=k$. By \eqref{eq:prod},
+$\kk_k=\sum_{|S|=k}p_Sp_S^\T$. On the cell the difference in
+\eqref{eq:psd} with the sharper constants is exactly
+\begin{equation}\label{eq:variance}
+ \sum_{\substack{\lambda\subseteq\nu\\|\lambda|=k}}\ \sum_{|S|=k}
+ a_{\lambda S}
+ \left(p_S-\frac{\bq_\lambda}{L_{\nu\lambda}}\right)
+ \left(p_S-\frac{\bq_\lambda}{L_{\nu\lambda}}\right)^\T .
+\end{equation}
+Indeed, expand using both sums in \eqref{eq:stoch}.
+Zero rows outside the cell are omitted. Increasing the denominators
+preserves semidefiniteness, as does rescaling the real representative.
+
+For sufficiency the signs make $P$ a nonzero polynomial with nonnegative
+coefficients, so it has no positive real root. For real $x,y$,
+\[
+ |P(x+\I y)|^2
+ =F(2x,x^2+y^2)=\sum_{k=0}^N y^{2k} K_k(x,x).
+\]
+All terms are nonnegative by \eqref{eq:psd} evaluated on the column
+$(1,x,\ldots,x^{N-k})^\T$ and $K_0(x,x)=P(x)^2$.
+By \eqref{eq:prod} the term at $k=n$ is $y^{2n}c^2$,
+strictly positive for $y\ne0$, even when $n<N$.
+This includes $n=0$.
+\end{proof}
+
+\paragraph{A strict improvement.}
+At each size $k\leq n$, the $q_\lambda(w)$ sum to $P^{(k)}(w)/k!$ by
+\eqref{eq:split} and \eqref{eq:stoch}, and the cell masses sum to
+$\binom nk$. Hence Cauchy--Schwarz shows that the subtracted quadratic
+form dominates the one obtained by retaining just this derivative with
+denominator $\binom nk$. For the global bounds the corresponding
+denominator is $\binom Nk$. The next example measures the difference.
+
+\paragraph{Three points in a single fibre.}
+In $\Gr(2,5)$ take $V_a=\langle x+a,g_a(x)\rangle$ with the three rows
+below. The listed tuples are $(g_a^{(j)}(0))_{j=0}^4$.
+Direct calculation gives $(x+a)g'_a-g_a=(x+1)^2(x+3)^2$ in all three
+cases. The cell is $\nu=(3,1)$, and the size-two masses there are $4,2$.
+\[
+\begin{array}{c@{\quad}c@{\quad}rrr}
+\toprule
+a & g_a & q_{(2)}(0) & q_{(1,1)}(0) & q_{(2)}(0)^2/4+q_{(1,1)}(0)^2/2\\
+\midrule
+1 &(19/3,46/3,24,20,8)&10&12&97\\
+2 &(-11/3,8/3,12,16,8)&16&6&82\\
+3 &(9,6,8,12,8)&18&4&89\\
+\bottomrule
+\end{array}
+\]
+The common $K_2(0,0)$ is $22^2-2\cdot24\cdot8+2\cdot9=118$.
+The derivative alone gives $22^2/6$, strictly below all three bounds.
+Even with the global masses $9,6$, the three bounds differ.
+
+\section{A Toeplitz formulation}
+Here is a minor test in the language of \cite[Thm.~5.27]{KP}.
+Represent a row by a polynomial, with columns its coefficients in
+increasing degree. Work with a common representative for which
+$\Delta_\lambda\geq0$ for all $\lambda$.
+
+\begin{cor}\label{cor:toeplitz}
+The root condition is equivalent to the following family of inequalities.
+Take shifts $0\leq r_1<\cdots<r_h$ and the rows $x^{r_i}P(x)$.
+Replace one row $j$ by $x^s q_\lambda(x)$ with $k=|\lambda|\geq1$
+and integer $s\geq0$, subject to
+\[
+ r_{j-1}+k\leq s\quad(j>1),\qquad
+ s\leq r_{j+1}\quad(j<h).
+\]
+Require the determinant on every increasing list of $h$ columns to be
+nonnegative. The size-one tests with $s=0$ and column zero recover each nonempty
+partition sign. Retain $\Delta_\varnothing\geq0$ separately.
+\end{cor}
+\begin{proof}
+Normalize as before. By row linearity and Lemma~\ref{lem:split},
+it suffices to use $x^s P_S$ in the replacement row.
+Factor the common convolution by $P_S$ on the right. Before convolution
+the special row is $x^s$ and all others are shifts of
+$\prod_{i\in S}(x+r_i^{\ast})$, where $r_i^{\ast}$ denotes a root
+parameter, independent of the row shifts. The ordinary rows have
+nonnegative minors because convolution by a product of $x+r_i^{\ast}$
+is a product of nonnegative bidiagonal Toeplitz matrices. In any minor
+using the special row its only possible nonzero entry is at column $s$.
+All earlier rows are supported at or left of $s$, all later rows at or
+right of $s$. Thus in a nonzero determinant expansion the cofactor sign
+there is positive. Cauchy--Binet preserves these inequalities on restoring
+the convolution by $P_S$, which is also totally nonnegative. All
+computations truncate at the largest column in the minor.
+
+For $N=0$ the Wronskian is constant and the converse is immediate.
+Otherwise let $A$ be any ordinary square submatrix with shifts $r_i$ and
+columns $c_i$. With $q_{(1)}=P'$ take $s=r_j+1$ in turn at every row.
+Both gap conditions hold. The sum of the resulting determinants equals
+\[
+ \left(\sum_i c_i-\sum_i r_i\right)\det A
+\]
+by the permutation expansion, since entry $(i,l)$ acquires a factor
+$c_l-r_i$ when row $i$ is replaced. If the multiplier is positive this
+gives $\det A\geq0$. If it is nonpositive, a nonzero permutation term
+requires all its column displacements to be nonnegative, hence all zero.
+Only the identity term on identical index lists is then possible.
+Thus the Toeplitz matrix of $P$ is totally nonnegative. Apply the
+finite-sequence Aissen--Schoenberg--Whitney theorem \cite{ASW}.
+\end{proof}
+
+For $d=1$ the $q_{(k)}$ are $P^{(k)}/k!$, and the corollary is
+equivalent to the classical Toeplitz criterion. For general $d$ the
+first derivative alone suffices in the converse. The higher rows
+give further necessary Pl\"ucker inequalities on each fibre.
+
+\paragraph{Verification and provenance.}
+The accompanying Lean file proves the scalar two-point equivalence
+and its pullback along arbitrary weighted sums of monomials. It also checks
+the weighted estimate with the projection data as explicit hypotheses.
+The representation theory, the kernel construction and the Toeplitz
+argument are proved here. Exact rational computations compare the
+finite criterion with independent Sturm counts. This AI-assisted
+research note has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ASW}
+M.~Aissen, I.~J.~Schoenberg and A.~M.~Whitney.
+On the generating functions of totally positive sequences. I.
+\emph{J. Analyse Math.} \textbf{2} (1952), 93--103.
+\bibitem{Cardon}
+D.~A.~Cardon.
+Extended Laguerre inequalities and a criterion for real zeros.
+\href{https://arxiv.org/abs/0911.1122}{arXiv:0911.1122}.
+\bibitem{KP}
+S.~N.~Karp and K.~Purbhoo.
+Universal Pl\"ucker coordinates for the Wronski map and positivity
+in real Schubert calculus.
+\emph{J. Amer. Math. Soc.}, Early View record (2026),
+\href{https://doi.org/10.1090/jams/1087}{doi:10.1090/jams/1087}.
+Numbering follows
+\href{https://arxiv.org/abs/2309.04645v2}{arXiv:2309.04645v2}.
+\bibitem{Sagan}
+B.~E.~Sagan. \emph{The Symmetric Group}, 2nd ed.,
+Graduate Texts in Mathematics 203, Springer, 2001.
+\end{thebibliography}
+\end{document}

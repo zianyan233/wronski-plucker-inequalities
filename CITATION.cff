@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint if you use these results or their verification files."
+type: software
+title: "Quadratic Plücker inequalities for the Wronski map"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    website: "https://github.com/zianyan233"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Quadratic Plücker inequalities for the Wronski map"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026

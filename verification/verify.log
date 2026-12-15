@@ -1,0 +1,11 @@
+Boundary, projective scaling and rejection checks passed
+Fibre a=1, cell bound 97, rectangle bound 316/9, K2(0,0)=118
+Fibre a=2, cell bound 82, rectangle bound 310/9, K2(0,0)=118
+Fibre a=3, cell bound 89, rectangle bound 116/3, K2(0,0)=118
+Two-point comparisons 693, mixed 3-row minors 18816
+Tableau mass comparisons 8540, equality cases 102
+Gr(1,5) entries [-2,2], 781 planes, 17 accepted, 104 pass signs but fail PSD, 0 mismatches
+Gr(2,4) entries [-2,2], 806 planes, 28 accepted, 77 pass signs but fail PSD, 0 mismatches
+Gr(2,5) entries [-1,1], 1210 planes, 23 accepted, 97 pass signs but fail PSD, 0 mismatches
+Gr(3,5) entries [-1,1], 1210 planes, 23 accepted, 97 pass signs but fail PSD, 0 mismatches
+PASS

@@ -1,0 +1,13 @@
+# Lane 34 · Locked target · 15 December 2026
+
+Steven N. Karp and Kevin Purbhoo, [*Universal Plücker coordinates for the Wronski map and positivity in real Schubert calculus*](https://doi.org/10.1090/jams/1087), *Journal of the American Mathematical Society*, [AMS Early View](https://www.ams.org/jams/earlyview/#jams1087), [Crossref record](https://api.crossref.org/works/10.1090/jams/1087) dated 14 August 2026. The record gives no issue or page range. The transcription and page number use the [authors’ full text, arXiv:2309.04645v2](https://arxiv.org/pdf/2309.04645v2#page=69), §5.6, “Higher-degree positivity for Plücker coordinates,” p. 69. SHA-256 of that PDF is `bfc9e79ef082f341ec7615f1298cd64c1fa4a83a83b03efb71da42252ead7b24`.
+
+> **Problem 5.28.** Give a characterization of the subset of elements $V\in\mathrm{Gr}(d,m)$ such that all zeros of $\mathrm{Wr}(V)$ are real and nonpositive, in terms of polynomial inequalities in the Plücker coordinates.
+
+The wording is verbatim with mathematical notation in TeX. Work over the complex Grassmannian, with projective scaling, degree drops, zero roots and repeated roots allowed. The paragraph immediately before the question seeks a simultaneous higher-degree version of Theorem 1.10(i) and the Aissen–Schoenberg–Whitney criterion (Theorem 5.27). Simply applying that criterion to the coefficient sums in (2.12) would hide the individual Plücker coordinates. The goal here includes inequalities that retain that information.
+
+## Distinctness and status check
+
+Checked the sprint inventory, the twelve additional exclusions and the available lane targets. The projects on Problem 5.24 (bijection) and 5.26 (analytic convergence) concern separate questions. Problem 5.11 has a negative answer in the source itself. Searches by authors, problem number and variants of “higher-degree positivity”, “Wronskian”, “Toeplitz” and “Plücker inequalities” found no answer to 5.28. [McDaniel](https://arxiv.org/abs/2607.12162) gives expansion formulas, and [Zhu](https://arxiv.org/abs/2609.03746) studies positivity of universal operators with one negative parameter. Neither gives the requested higher-degree test. A literature search cannot certify absence of independent solutions.
+
+I also screened the [citing works indexed by OpenAlex](https://api.openalex.org/works?filter=cites:W4386644444&select=id,title,doi,publication_date&per_page=100). None of the titles returned identified a resolution. The underlying scalar zero criteria are classical. The research claim concerns the higher-degree inequalities on the individual coordinates described in §5.6. The AMS listing is [in press](https://mathjournals.org/cgi-bin/mstrack/accepted_papers/jams), and the problem text was checked in the authors’ public version.
