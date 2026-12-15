@@ -1,5 +1,12 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import PluckerSplits
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Data.Complex.BigOperators
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -13,6 +20,8 @@ weights as input. Their representation-theoretic construction is in the paper.
 
 noncomputable section
 open Polynomial Complex
+@[expose] public section
+
 namespace Plucker
 
 def Ray (z : ℂ) : Prop := z.im = 0 ∧ z.re ≤ 0
@@ -44,7 +53,7 @@ theorem product_bound {w z : ℂ} (h : Below w z) (s : Multiset ℂ)
 
 theorem necessity {p : ℂ[X]} (hp : p ≠ 0) (hg : Good p) : Test p := by
   intro w z h
-  have hs := IsAlgClosed.splits p
+  have hs := complex_splits p
   rw [hs.eval_eq_prod_roots w, hs.eval_eq_prod_roots z, normSq_mul, normSq_mul]
   exact mul_le_mul_of_nonneg_left
     (product_bound h _ fun r hr => hg r ((mem_roots hp).mp hr)) (normSq_nonneg _)

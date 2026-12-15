@@ -1,0 +1,25 @@
+{
+  "title": "Quadratic Plücker inequalities for the Wronski map",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "JAMS Early View · Karp–Purbhoo, §5.6, Problem 5.28 (authors’ v2, p. 69)",
+      "url": "https://arxiv.org/pdf/2309.04645v2#page=69"
+    }
+  ],
+  "abstract": "Real nonpositive Wronskian zeros on a complex Grassmannian are characterized by inequalities in individual Plücker coordinates. The paper gives sharp coordinate-resolved two-point inequalities, a finite polynomial positive-semidefinite test and a mixed Toeplitz-minor characterization. It covers degree drops and repeated or zero roots. The claim concerns Problem 5.28, not Problem 5.26 or the classical scalar root criteria.",
+  "verification": "Lean 4.33.1 checks the nonzero scalar two-point criterion, its weighted coordinate pullback, and the conditional refined bound and converse. The proof of complex splitting is included. The Specht-module construction of the splitting data, the positive-semidefinite and Toeplitz criteria, and sharpness remain paper proofs. Five axiom reports use only standard axioms; exact checks include 4,007 rational planes.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal review. The preprint has not undergone external peer review.",
+  "github": "https://github.com/zianyan233/wronski-plucker-inequalities"
+}

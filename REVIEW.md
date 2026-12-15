@@ -1,6 +1,6 @@
-# Adversarial review
+# Proof checks
 
-This is a self-review of the proof. It records failure modes, how they were tested, and the parts that still rely on cited results.
+Internal mathematical review, not external peer review. It records failure modes, how they were tested, and the parts that still rely on cited results.
 
 ## Does the result address the question in context?
 
@@ -27,4 +27,4 @@ This is a self-review of the proof. It records failure modes, how they were test
 
 The [exact replay](verification/verify.py) builds the Wronskian by a differentiating determinant and independently from the minors. It compares the finite test with a square-free Sturm count on 4,007 rational planes. It checks the tableau masses, equality examples, two-point comparisons and selected mixed minors. The grids are finite and no result depends on extrapolation.
 
-The [Lean file](lean/Plucker.lean) uses complex polynomials and arbitrary weighted sums of monomials. The connection of these coefficients to actual Wronskians is [Karp–Purbhoo, Proposition 2.7](https://arxiv.org/pdf/2309.04645v2#page=22). The refined estimate takes finite projection data, constructed in Lemma 2 of the paper, as explicit input. The Specht-module construction, finite kernel and Toeplitz arguments are pen-and-paper mathematics. No external referee has checked the paper. The negative literature search is subject to indexing and publication delays.
+The [Lean file](lean/Probe.lean) uses complex polynomials and arbitrary weighted sums of monomials. The connection of these coefficients to actual Wronskians is [Karp–Purbhoo, Proposition 2.7](https://arxiv.org/pdf/2309.04645v2#page=22). The refined estimate takes finite projection data, constructed in Lemma 2 of the paper, as explicit input. The Specht-module construction, finite kernel and Toeplitz arguments are pen-and-paper mathematics. No external referee has checked the paper. No priority claim is made.

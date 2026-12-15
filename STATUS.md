@@ -1,10 +1,21 @@
-STATUS: SOLVED
+# Verification scope
 
-[Problem 5.28](https://arxiv.org/pdf/2309.04645v2#page=69) of Karp and Purbhoo, [JAMS, DOI 10.1090/jams/1087](https://doi.org/10.1090/jams/1087), is answered by the polynomial inequalities in Theorems 1 and 3 and the mixed-minor criterion in Corollary 4. The tests allow arbitrary complex projective lifts, degree drops and multiple zeros. The work is a proposed proof pending external review.
+## Lean 4.33.1
 
-- [Locked target](TARGET.md) records the 2026 Early View metadata, public text used for the quotation and prior-work search. No claim of absolute priority is made.
-- [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Adversarial self-review](REVIEW.md)
-- [Exact checks](verification/verify.py) reproduced [the log](verification/verify.log) with zero disagreements on 4,007 rational planes.
-- [Lean 4.33.1 + Mathlib](lean/Plucker.lean) built successfully under the shared lock with no placeholders. All five [axiom reports](lean/build.log) contain only standard axioms. The formal proof covers the scalar equivalence and linear pullback. The refined estimate takes the projection data of Lemma 2 as hypotheses. The geometric identification, construction of these data, sharpness, finite matrix and Toeplitz results are justified in the paper.
+The [exact accepted source](lean/Probe.lean), [axiom log](lean/Probe.log), and [verification receipt](lean/receipt.json) cover the following five declarations. Only `propext`, `Classical.choice` and `Quot.sound` are reported.
 
-Suggested repository name is `wronski-plucker-inequalities`. No publication or remote repository action was taken.
+| Declaration in `Plucker` | Statement |
+| --- | --- |
+| `quadratic_criterion` | A nonzero complex polynomial has all roots in the nonpositive real ray exactly when its squared norm is monotone under the two-point order. |
+| `plucker_criterion` | The same equivalence for nonzero weighted homogeneous coordinate data, expressed as a weighted sum of monomials. |
+| `contraction` | Finite stochastic splitting with unit column sums, row-mass bounds and matched exponents contracts the weighted quadratic mass. |
+| `refined_bound` | For a root factorization on the ray and explicit splitting data, the coordinate-resolved two-point inequality holds. |
+| `refined_suffices` | If the indexed sum contains the ordinary polynomial as its degree-zero term with weight one, the refined inequality forces the root condition. |
+
+The [splitting dependency](lean/PluckerSplits.lean) proves complex polynomial splitting via an attained minimum of the modulus and an explicit monomial root. It is compiled separately before the main proof. The [toolchain](lean/lean-toolchain) pins Lean 4.33.1 and the [manifest](lean/lake-manifest.json) pins Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+The actual Wronski-coordinate identification and representation-theoretic construction of the splitting data, as well as sharpness, the finite matrix criterion and the Toeplitz-minor characterization, are [paper arguments](paper/main.pdf). They are not claimed to be Lean theorems.
+
+## Exact replay
+
+The [Python verifier](verification/verify.py) compares the finite matrix criterion against independent square-free Sturm counts on 4,007 rational planes. It also runs 8,540 tableau-mass comparisons, 102 equality cases, 693 two-point comparisons and 18,816 mixed minors. See the [replay log](verification/verify.log). The finite checks do not prove the unbounded statements.

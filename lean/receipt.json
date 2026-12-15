@@ -1,0 +1,51 @@
+{
+  "phase": "accepted",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": {
+    "PluckerSplits": "369af6cdfa7cd956de1feffe3f596d675510932b4467bc3354829e1d9bef71ea",
+    "Probe": "f46be417dd55d8def3974af429ecd433fd2948693d7c7f002e0facd0ed586f8b"
+  },
+  "axiom_report_sha256": "48dd326643a7abc23b773a60b1464c49db697f2ae0497c4fcbf01f7a9f08d2f4",
+  "axioms": {
+    "Plucker.quadratic_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plucker.plucker_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plucker.contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plucker.refined_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Plucker.refined_suffices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "runs": [
+    {
+      "module": "PluckerSplits",
+      "returncode": 0,
+      "seconds": 2.9745,
+      "max_rss_kib": 1438780
+    },
+    {
+      "module": "Probe",
+      "returncode": 0,
+      "seconds": 3.8369,
+      "max_rss_kib": 1320544
+    }
+  ]
+}

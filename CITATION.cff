@@ -1,19 +1,32 @@
 cff-version: 1.2.0
-message: "Please cite the preprint if you use these results or their verification files."
+message: "Please cite the accompanying research preprint."
 type: software
 title: "Quadratic Plücker inequalities for the Wronski map"
-authors:
-  - family-names: "Wang"
-    given-names: "Yuanhongde"
-    website: "https://github.com/zianyan233"
-    orcid: "https://orcid.org/0009-0002-0915-1481"
 version: "1.0.0"
+date-released: 2026-12-15
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
+repository-code: "https://github.com/zianyan233/wronski-plucker-inequalities"
 preferred-citation:
   type: unpublished
   title: "Quadratic Plücker inequalities for the Wronski map"
   authors:
-    - family-names: "Wang"
-      given-names: "Yuanhongde"
+    - family-names: Wang
+      given-names: Yuanhongde
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
+  notes: "Independent research preprint, 15 December 2026."
+references:
+  - type: article
+    title: "Universal Plücker coordinates for the Wronski map and positivity in real Schubert calculus"
+    authors:
+      - family-names: Karp
+        given-names: Steven N.
+      - family-names: Purbhoo
+        given-names: Kevin
+    journal: "Journal of the American Mathematical Society"
+    year: 2026
+    doi: "10.1090/jams/1087"

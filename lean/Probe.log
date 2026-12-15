@@ -1,0 +1,5 @@
+'Plucker.quadratic_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plucker.plucker_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plucker.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plucker.refined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plucker.refined_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
