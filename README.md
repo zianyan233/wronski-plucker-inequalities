@@ -1,5 +1,7 @@
 # Quadratic Plücker inequalities for the Wronski map
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25236224.svg)](https://doi.org/10.5281/zenodo.25236224)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent research preprint · 15 December 2026
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source problem](TARGET.md) · [Proof checks](REVIEW.md) · [Verification scope](STATUS.md)

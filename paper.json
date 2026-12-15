@@ -21,5 +21,7 @@
   "abstract": "Real nonpositive Wronskian zeros on a complex Grassmannian are characterized by inequalities in individual Plücker coordinates. The paper gives sharp coordinate-resolved two-point inequalities, a finite polynomial positive-semidefinite test and a mixed Toeplitz-minor characterization. It covers degree drops and repeated or zero roots. The claim concerns Problem 5.28, not Problem 5.26 or the classical scalar root criteria.",
   "verification": "Lean 4.33.1 checks the nonzero scalar two-point criterion, its weighted coordinate pullback, and the conditional refined bound and converse. The proof of complex splitting is included. The Specht-module construction of the splitting data, the positive-semidefinite and Toeplitz criteria, and sharpness remain paper proofs. Five axiom reports use only standard axioms; exact checks include 4,007 rational planes.",
   "aiDisclosure": "AI tools assisted research, writing, formalization and internal review. The preprint has not undergone external peer review.",
-  "github": "https://github.com/zianyan233/wronski-plucker-inequalities"
+  "github": "https://github.com/zianyan233/wronski-plucker-inequalities",
+  "doi": "10.5281/zenodo.25236224",
+  "zenodoDoi": "10.5281/zenodo.25236224"
 }
